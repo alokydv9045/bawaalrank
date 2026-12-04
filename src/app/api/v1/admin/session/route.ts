@@ -7,12 +7,14 @@ export async function GET(req: NextRequest) {
   return apiSuccess({ authenticated: verifyAdminSessionCookie(token) });
 }
 
-export async function DELETE() {
+export async function DELETE(req: NextRequest) {
+  const isHttps =
+    req.headers.get("x-forwarded-proto") === "https" || req.nextUrl.protocol === "https:";
   const res = apiSuccess({ authenticated: false }, "Logged out");
   res.cookies.set(ADMIN_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     path: "/",
     maxAge: 0,
   });

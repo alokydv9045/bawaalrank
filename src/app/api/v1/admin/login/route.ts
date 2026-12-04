@@ -29,10 +29,12 @@ export async function POST(req: NextRequest) {
     const token = createAdminSessionCookie();
     const res = apiSuccess({ authenticated: true, username }, "Admin login successful");
 
+    const isHttps =
+      req.headers.get("x-forwarded-proto") === "https" || req.nextUrl.protocol === "https:";
     res.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       path: "/",
       maxAge: 8 * 60 * 60,
     });

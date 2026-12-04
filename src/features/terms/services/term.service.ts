@@ -261,7 +261,7 @@ export async function submitTerm(
       if (err instanceof ConflictError || err instanceof ValidationError) {
         throw err;
       }
-      // Fall through to preview response if DB isn't migrated yet
+      console.error("[submitTerm DB Error]", err);
     }
   }
 
