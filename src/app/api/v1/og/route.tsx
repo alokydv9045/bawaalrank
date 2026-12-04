@@ -54,8 +54,12 @@ export async function GET(req: NextRequest) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div style={{ fontSize: "88px", fontWeight: 900, lineHeight: 1.05 }}>{native}</div>
-          <div style={{ fontSize: "48px", fontWeight: 700, color: "#B45309" }}>({word})</div>
+          <div style={{ display: "flex", fontSize: "88px", fontWeight: 900, lineHeight: 1.05 }}>
+            {native}
+          </div>
+          <div style={{ display: "flex", fontSize: "48px", fontWeight: 700, color: "#B45309" }}>
+            {`(${word})`}
+          </div>
         </div>
 
         <div
@@ -69,7 +73,7 @@ export async function GET(req: NextRequest) {
             fontWeight: 700,
           }}
         >
-          <span>Trending in {region}</span>
+          <span>{`Trending in ${region}`}</span>
           <span>bawaalrank.in</span>
         </div>
       </div>
