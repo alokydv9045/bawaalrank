@@ -19,12 +19,12 @@ export async function POST(req: NextRequest) {
     const result = await submitTerm(parsed, visitorHash, ipHash);
     recordLiveActivity({
       type: "SUBMISSION",
-      label: `नया शब्द: ${parsed.rawText}`,
+      label: `अप्रूवल के लिए नया शब्द: ${parsed.rawText}`,
       regionSlug: parsed.citySlug,
     });
     const res = apiSuccess(
       result,
-      "Shabd submitted! It will appear on BawaalRank after moderation.",
+      "शब्द सबमिट हो गया! एडमिन अप्रूवल के बाद यह लाइव रैंकिंग पर दिखेगा।",
       null,
       201
     );

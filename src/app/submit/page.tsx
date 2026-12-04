@@ -52,7 +52,7 @@ export default function SubmitWordPage() {
       }
 
       setSubmittedTerm(rawText.trim());
-      toast.success("शब्द तुरंत लाइव हो गया!");
+      toast.success("शब्द एडमिन अप्रूवल के लिए भेज दिया गया है!");
       setRawText("");
       await queryClient.invalidateQueries({ queryKey: ["leaderboards"] });
       await queryClient.invalidateQueries({ queryKey: ["home-top-terms"] });
@@ -88,10 +88,10 @@ export default function SubmitWordPage() {
               <CheckCircle2 className="w-6 h-6 text-[#09090B]" />
             </div>
             <h2 className="font-display text-2xl font-extrabold text-[#09090B]">
-              &ldquo;{submittedTerm}&rdquo; सबमिट हो गया!
+              &ldquo;{submittedTerm}&rdquo; अप्रूवल के लिए भेजा गया!
             </h2>
             <p className="text-sm text-[#27272A]">
-              मॉडरेशन के बाद यह मुख्य वोटिंग लीडरबोर्ड पर दिखेगा।
+              एडमिन पैनल से अप्रूव होते ही यह लाइव रैंकिंग और लीडरबोर्ड पर दिखने लगेगा।
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button

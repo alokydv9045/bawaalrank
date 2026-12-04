@@ -202,7 +202,7 @@ export async function submitTerm(
             usageExample: input.usageContext?.trim() || null,
             languageId: fallbackLang.id,
             categoryId: fallbackCat.id,
-            status: "APPROVED",
+            status: "PENDING",
             voteCount: 0,
             submissionCount: 1,
             risingScore: 0,
@@ -233,7 +233,7 @@ export async function submitTerm(
             regionSlug: input.citySlug,
             visitorHash,
             ipHash,
-            status: "APPROVED",
+            status: "PENDING",
             moderationScore: 100,
           },
         });
@@ -241,7 +241,7 @@ export async function submitTerm(
         await tx.auditLog.create({
           data: {
             actorLabel: "anonymous-visitor",
-            action: "SUBMISSION_LIVE_APPROVED",
+            action: "SUBMISSION_PENDING_APPROVAL",
             targetType: "Term",
             targetId: createdTerm.id,
           },

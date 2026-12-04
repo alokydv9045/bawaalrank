@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
 
     const recent = await prisma.submission.findMany({
       where: { status: { in: ["PENDING", "APPROVED"] } },
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ status: "desc" }, { createdAt: "desc" }],
       take: 50,
     });
 
