@@ -53,14 +53,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[#09090B]/20 bg-[#FDE68A]/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono font-bold text-[#09090B]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-center text-xs font-mono font-bold text-[#09090B]">
           <span>© 2026 {BRAND.name}</span>
-          <span>
-            Developed by{" "}
-            <span className="px-2 py-0.5 rounded bg-[#09090B] text-[#FBBF24]">
-              Avi Singh
-            </span>
-          </span>
         </div>
       </div>
     </footer>
