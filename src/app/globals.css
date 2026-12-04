@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* BawaalRank Signature Amber & Jet Black Ink System */
+  --background: #fef9e7;
+  --foreground: #09090b;
+  --surface: #ffffff;
+  --surface-amber: #fef3c7;
+  --surface-amber-strong: #fde68a;
+  --amber-primary: #f59e0b;
+  --amber-bright: #fbbf24;
+  --amber-deep: #b45309;
+  --ink-primary: #09090b;
+  --ink-secondary: #27272a;
+  --ink-muted: #52525b;
+  --border-ink: #09090b;
+  --border-subtle: rgba(9, 9, 11, 0.14);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-amber-soft: var(--surface-amber);
+  --color-amber-brand: var(--amber-primary);
+  --color-amber-bright: var(--amber-bright);
+  --color-amber-deep: var(--amber-deep);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-montserrat), var(--font-devanagari), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), var(--font-devanagari), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-devanagari: var(--font-noto-devanagari), sans-serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 85% 40% at 50% 0%, rgba(245, 158, 11, 0.28), transparent 70%),
+    radial-gradient(rgba(9, 9, 11, 0.085) 1.1px, transparent 1.1px);
+  background-size: 100% 100%, 24px 24px;
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.bawaal-card {
+  background-color: var(--surface);
+  border: 2px solid var(--border-ink);
+  box-shadow: 4px 4px 0px var(--border-ink);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bawaal-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--border-ink);
+}
+
+.bawaal-card-amber {
+  background-color: var(--amber-bright);
+  color: var(--ink-primary);
+  border: 2px solid var(--border-ink);
+  box-shadow: 4px 4px 0px var(--border-ink);
+}
+
+@keyframes bawaal-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-bawaal-marquee {
+  display: flex;
+  width: max-content;
+  animation: bawaal-marquee 32s linear infinite;
+}
+
+.animate-bawaal-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bawaal-marquee {
+    animation: none;
+  }
+  .bawaal-card,
+  .bawaal-card:hover {
+    transition: none;
+    transform: none;
+  }
 }

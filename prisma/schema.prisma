@@ -1,0 +1,246 @@
+// BawaalRank Schema-First MongoDB Data Model (No-Auth / Zero-PII Edition)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum VisibilityStatus {
+  PUBLIC
+  HIDDEN_LOW_SAMPLE
+  RESTRICTED
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  MERGED
+  REJECTED
+  QUARANTINED
+}
+
+enum VoteType {
+  UPVOTE
+  DOWNVOTE
+  CONFIRM_REGION
+  CONFIRM_LANGUAGE
+}
+
+model State {
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  hindiName String?
+  slug      String     @unique
+  code      String     @unique
+  zone      String     @default("north")
+  isLaunch  Boolean    @default(true)
+  districts District[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model District {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  stateId   String   @db.ObjectId
+  state     State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  name      String
+  hindiName String?
+  slug      String   @unique
+  cities    City[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([stateId])
+}
+
+model City {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  districtId String   @db.ObjectId
+  district   District @relation(fields: [districtId], references: [id], onDelete: Cascade)
+  name       String
+  hindiName  String?
+  slug       String   @unique
+  areas      Area[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([districtId])
+}
+
+model Area {
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
+  cityId             String           @db.ObjectId
+  city               City             @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  name               String
+  hindiName          String?
+  slug               String           @unique
+  visibilityStatus   VisibilityStatus @default(HIDDEN_LOW_SAMPLE)
+  minSampleThreshold Int              @default(15)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([cityId])
+}
+
+model Language {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  native    String
+  slug      String   @unique
+  terms     Term[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  slug      String   @unique
+  terms     Term[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Term {
+  id              String           @id @default(auto()) @map("_id") @db.ObjectId
+  canonicalText   String
+  transliteration String
+  slug            String           @unique
+  meaning         String
+  usageExample    String?
+  languageId      String           @db.ObjectId
+  language        Language         @relation(fields: [languageId], references: [id])
+  categoryId      String           @db.ObjectId
+  category        Category         @relation(fields: [categoryId], references: [id])
+  status          ModerationStatus @default(PENDING)
+  voteCount       Int              @default(0)
+  submissionCount Int              @default(1)
+  risingScore     Float            @default(50)
+  rankDelta       Int              @default(0)
+  aliases         TermAlias[]
+  regions         TermRegion[]
+  submissions     Submission[]
+  votes           Vote[]
+  snapshots       TrendSnapshot[]
+  reports         Report[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@unique([canonicalText, languageId])
+  @@index([status, createdAt])
+  @@index([languageId])
+  @@index([categoryId])
+}
+
+model TermAlias {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  termId    String   @db.ObjectId
+  term      Term     @relation(fields: [termId], references: [id], onDelete: Cascade)
+  alias     String
+  script    String
+  createdAt DateTime @default(now())
+
+  @@unique([termId, alias])
+  @@index([alias])
+}
+
+model TermRegion {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  termId     String   @db.ObjectId
+  term       Term     @relation(fields: [termId], references: [id], onDelete: Cascade)
+  regionType String
+  regionSlug String
+  stateSlug  String   @default("uttar-pradesh")
+  cityName   String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@unique([termId, regionType, regionSlug])
+  @@index([regionType, regionSlug])
+}
+
+model Submission {
+  id              String           @id @default(auto()) @map("_id") @db.ObjectId
+  termId          String?          @db.ObjectId
+  term            Term?            @relation(fields: [termId], references: [id], onDelete: SetNull)
+  rawText         String
+  transliteration String
+  meaning         String
+  usageContext    String?
+  languageSlug    String
+  categorySlug    String
+  regionType      String
+  regionSlug      String
+  visitorHash     String
+  ipHash          String
+  status          ModerationStatus @default(PENDING)
+  moderationScore Int              @default(0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([visitorHash, createdAt])
+  @@index([status, createdAt])
+}
+
+model Vote {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  termId       String   @db.ObjectId
+  term         Term     @relation(fields: [termId], references: [id], onDelete: Cascade)
+  regionSlug   String
+  visitorHash  String
+  ipHash       String
+  voteType     VoteType
+  isSuspicious Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@unique([visitorHash, termId, regionSlug, voteType])
+  @@index([termId, regionSlug])
+  @@index([isSuspicious, createdAt])
+}
+
+model TrendSnapshot {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  termId           String   @db.ObjectId
+  term             Term     @relation(fields: [termId], references: [id], onDelete: Cascade)
+  regionSlug       String
+  period           String
+  rank             Int
+  rankDelta        Int      @default(0)
+  score            Float
+  submissionCount  Int
+  voteCount        Int
+  participantCount Int
+  snapshotDate     DateTime @default(now())
+
+  @@index([regionSlug, period, snapshotDate])
+  @@index([termId, period])
+}
+
+model Report {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  termId      String   @db.ObjectId
+  term        Term     @relation(fields: [termId], references: [id], onDelete: Cascade)
+  visitorHash String
+  reason      String
+  details     String?
+  resolved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([resolved, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  actorLabel String
+  action     String
+  targetType String
+  targetId   String
+  diff       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
+}

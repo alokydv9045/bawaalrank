@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bawaal
+      POSTGRES_PASSWORD: bawaalpass
+      POSTGRES_DB: bawaalrank
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://bawaal:bawaalpass@postgres:5432/bawaalrank?schema=public
+      REDIS_URL: redis://redis:6379
+      VISITOR_TOKEN_SECRET: change-me-in-production-min-16-chars
+      ADMIN_ACCESS_SECRET: change-me-admin-secret
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  pgdata:
