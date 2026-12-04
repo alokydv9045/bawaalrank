@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { Laugh, ShieldAlert, ShieldCheck } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { FUN_POLICY_HINDI } from "@/features/terms/data/catalog";
+
+export const metadata: Metadata = {
+  title: "कंटेंट नीति और नियम — केवल मनोरंजन के लिए",
+  description: FUN_POLICY_HINDI.summary,
+  alternates: { canonical: "/guidelines" },
+};
 
 export default function GuidelinesPage() {
   return (

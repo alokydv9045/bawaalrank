@@ -24,7 +24,7 @@ export function Footer() {
             {BRAND.launchStates.slice(0, 6).map((st) => (
               <Link
                 key={st.slug}
-                href="/explore"
+                href={`/state/${st.slug}`}
                 className="px-3 py-1 rounded-md bg-white border border-[#09090B] font-semibold hover:bg-[#F59E0B] transition"
               >
                 {st.hindiName}

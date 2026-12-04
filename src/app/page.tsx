@@ -278,12 +278,12 @@ export default function HomePage() {
             {BRAND.launchStates.slice(0, 6).map((state) => (
               <div key={state.slug} className="bawaal-card rounded-2xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <div>
+                  <Link href={`/state/${state.slug}`} className="hover:underline">
                     <h3 className="font-display text-2xl font-extrabold text-[#09090B]">
                       {state.hindiName}
                     </h3>
                     <p className="text-sm font-semibold text-[#B45309]">{state.name}</p>
-                  </div>
+                  </Link>
                   <span className="font-mono text-xs font-extrabold px-3 py-1 rounded-lg bg-[#F59E0B] border-2 border-[#09090B] text-[#09090B]">
                     {state.code}
                   </span>

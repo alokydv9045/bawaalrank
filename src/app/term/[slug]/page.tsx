@@ -95,12 +95,30 @@ async function TermDetailContent({
     description: term.meaning,
     inDefinedTermSet: `${term.languageName} — ${term.cityName}`,
   };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+      { "@type": "ListItem", position: 2, name: "Leaderboards", item: "/leaderboards" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `${term.canonicalText} (${term.transliteration})`,
+        item: `/term/${term.slug}`,
+      },
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <div className="max-w-3xl mx-auto space-y-6">
         <Link

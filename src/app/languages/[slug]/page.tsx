@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
@@ -6,6 +7,22 @@ import { INITIAL_TERMS } from "@/features/terms/data/catalog";
 
 export function generateStaticParams() {
   return BRAND.languages.map((l) => ({ slug: l.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const language = BRAND.languages.find((l) => l.slug === slug);
+  if (!language) return { title: "Language Not Found" };
+
+  return {
+    title: `${language.native} (${language.name}) देसी स्लैंग और शब्दावली`,
+    description: `${language.native} (${language.name}) में सबसे ज़्यादा बोले जाने वाले क्षेत्रीय स्लैंग, मुहावरे और बोलचाल के शब्द देखें।`,
+    alternates: { canonical: `/languages/${language.slug}` },
+  };
 }
 
 export default async function LanguageDetailPage({

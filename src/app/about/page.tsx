@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { Flame } from "lucide-react";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { BRAND } from "@/config/brand";
+
+export const metadata: Metadata = {
+  title: "BawaalRank के बारे में — पूरे भारत का देसी स्लैंग मीटर",
+  description: BRAND.description,
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (

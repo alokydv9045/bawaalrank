@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { BarChart3 } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { BRAND } from "@/config/brand";
+
+export const metadata: Metadata = {
+  title: "रैंकिंग मेथडोलॉजी — BawaalRank स्कोर कैसे काम करता है",
+  description: BRAND.copy.disclaimer,
+  alternates: { canonical: "/methodology" },
+};
 
 export default function MethodologyPage() {
   return (
