@@ -148,12 +148,7 @@ export async function submitTerm(
         where: {
           OR: [
             { canonicalText: input.rawText.trim() },
-            {
-              transliteration: {
-                equals: (input.transliteration || input.rawText).trim(),
-                mode: "insensitive",
-              },
-            },
+            { transliteration: (input.transliteration || input.rawText).trim() },
           ],
         },
       });
