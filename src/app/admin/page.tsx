@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { Check, Eye, EyeOff, Lock, LogOut, RefreshCw, Shield, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -24,6 +25,7 @@ export default function AdminModerationPage() {
   const [unlocked, setUnlocked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<AdminSubmission[]>([]);
+  const queryClient = useQueryClient();
 
   const fetchQueue = useCallback(async () => {
     setLoading(true);
@@ -120,6 +122,11 @@ export default function AdminModerationPage() {
       toast.success(
         decision === "APPROVED" ? "शब्द स्वीकृत किया गया" : "शब्द हटाया गया (Rejected)"
       );
+      await queryClient.invalidateQueries({ queryKey: ["leaderboards"] });
+      await queryClient.invalidateQueries({ queryKey: ["home-top-terms"] });
+      await queryClient.invalidateQueries({ queryKey: ["explore-india"] });
+      await queryClient.invalidateQueries({ queryKey: ["battle-pool"] });
+      await queryClient.invalidateQueries({ queryKey: ["compare-live-terms"] });
     } catch {
       toast.error("नेटवर्क त्रुटि");
     }

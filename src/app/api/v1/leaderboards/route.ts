@@ -17,7 +17,9 @@ export async function GET(req: NextRequest) {
     });
 
     const result = await getLeaderboards(parsed);
-    return apiSuccess(result.items, "Leaderboards fetched", result.meta);
+    const res = apiSuccess(result.items, "Leaderboards fetched", result.meta);
+    res.headers.set("Cache-Control", "no-store, max-age=0");
+    return res;
   } catch (err) {
     return apiError(err);
   }

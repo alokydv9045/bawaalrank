@@ -14,6 +14,7 @@ export async function GET(req: NextRequest) {
 
     const snapshot = getLiveSnapshot(region);
     const res = apiSuccess(snapshot, "Live presence snapshot");
+    res.headers.set("Cache-Control", "no-store, max-age=0");
 
     if (cookieValueToSet) {
       res.cookies.set("bw_vid", cookieValueToSet, {

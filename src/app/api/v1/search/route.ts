@@ -14,7 +14,9 @@ export async function GET(req: NextRequest) {
       page: 1,
       limit: 10,
     });
-    return apiSuccess(result.items, "Search results", result.meta);
+    const res = apiSuccess(result.items, "Search results", result.meta);
+    res.headers.set("Cache-Control", "no-store, max-age=0");
+    return res;
   } catch (err) {
     return apiError(err);
   }
