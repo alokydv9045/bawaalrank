@@ -30,7 +30,7 @@ const FALLBACK_HOME_TERMS = [...INITIAL_TERMS]
 
 export default function HomePage() {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [extraVotes, setExtraVotes] = useState<Record<string, number>>({});
+  const [votedIds, setVotedIds] = useState<Record<string, boolean>>({});
   const queryClient = useQueryClient();
 
   const { data: liveTop } = useQuery({
@@ -40,29 +40,49 @@ export default function HomePage() {
       if (!res.ok) throw new Error("Failed");
       return res.json() as Promise<{ success: boolean; data: CatalogTerm[] }>;
     },
-    refetchInterval: 5000,
+    refetchInterval: 3000,
+    refetchOnWindowFocus: true,
   });
 
   const topTerms = liveTop?.data?.length ? liveTop.data : FALLBACK_HOME_TERMS;
 
   const handleQuickVote = async (termId: string, label: string, citySlug: string) => {
-    if (extraVotes[termId]) {
+    if (votedIds[termId]) {
       toast.info(`${label} के लिए आपका वोट पहले से दर्ज है!`);
       return;
     }
-    setExtraVotes((prev) => ({ ...prev, [termId]: 1 }));
+
+    setVotedIds((prev) => ({ ...prev, [termId]: true }));
+    queryClient.setQueryData<{ success: boolean; data: CatalogTerm[] }>(
+      ["home-top-terms"],
+      (old) => {
+        if (!old?.data) return old;
+        const next = old.data
+          .map((t) => (t.id === termId ? { ...t, votes: t.votes + 1 } : t))
+          .sort((a, b) => b.votes - a.votes);
+        return { ...old, data: next };
+      }
+    );
+
     try {
-      await fetch("/api/v1/votes", {
+      const res = await fetch("/api/v1/votes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ termId, regionSlug: citySlug, voteType: "UPVOTE" }),
       });
+      const json = await res.json();
+      if (!res.ok) {
+        toast.info(json.message || "वोट पहले से दर्ज है");
+      } else {
+        toast.success(`${label} को आपका बवाल वोट मिला!`);
+      }
       await queryClient.invalidateQueries({ queryKey: ["home-top-terms"] });
+      await queryClient.invalidateQueries({ queryKey: ["leaderboards"] });
       await queryClient.invalidateQueries({ queryKey: ["live-pulse"] });
     } catch {
-      // Optimistic count stays responsive
+      toast.error("वोट दर्ज नहीं हो सका");
+      await queryClient.invalidateQueries({ queryKey: ["home-top-terms"] });
     }
-    toast.success(`${label} को आपका बवाल वोट मिला!`);
   };
 
   return (
@@ -194,13 +214,13 @@ export default function HomePage() {
                       handleQuickVote(item.id, item.canonicalText, item.citySlug)
                     }
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold border border-[#09090B] transition cursor-pointer shrink-0 ${
-                      extraVotes[item.id]
+                      votedIds[item.id]
                         ? "bg-[#09090B] text-[#FBBF24]"
                         : "bg-white text-[#09090B] hover:bg-[#F59E0B]"
                     }`}
                   >
                     <ThumbsUp className="w-3.5 h-3.5" />
-                    {item.votes + (extraVotes[item.id] ?? 0)}
+                    {item.votes}
                   </motion.button>
                 </div>
               ))}

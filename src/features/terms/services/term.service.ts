@@ -96,9 +96,13 @@ export async function getLeaderboards(params: {
   });
 
   filtered.sort((a, b) => {
-    if (params.track === "most-voted") return b.votes - a.votes;
-    if (params.track === "most-submitted") return b.submissions - a.submissions;
-    return b.risingScore - a.risingScore;
+    if (params.track === "most-voted") {
+      return b.votes - a.votes || b.risingScore - a.risingScore || a.canonicalText.localeCompare(b.canonicalText, "hi");
+    }
+    if (params.track === "most-submitted") {
+      return b.submissions - a.submissions || b.votes - a.votes || a.canonicalText.localeCompare(b.canonicalText, "hi");
+    }
+    return b.risingScore - a.risingScore || b.votes - a.votes || a.canonicalText.localeCompare(b.canonicalText, "hi");
   });
 
   const total = filtered.length;
@@ -280,11 +284,28 @@ export async function castVote(
 ) {
   if (isDatabaseConfigured()) {
     try {
+      let resolvedTermId = input.termId;
+      const isObjectId = /^[a-f0-9]{24}$/i.test(resolvedTermId);
+
+      if (!isObjectId) {
+        const candidateSlug = resolvedTermId.replace(/^term_/, "").replace(/_/g, "-");
+        const matched = await prisma.term.findFirst({
+          where: {
+            OR: [{ slug: candidateSlug }, { slug: resolvedTermId }],
+          },
+          select: { id: true },
+        });
+        if (!matched) {
+          throw new ValidationError("Term not found in database");
+        }
+        resolvedTermId = matched.id;
+      }
+
       const existing = await prisma.vote.findUnique({
         where: {
           visitorHash_termId_regionSlug_voteType: {
             visitorHash,
-            termId: input.termId,
+            termId: resolvedTermId,
             regionSlug: input.regionSlug,
             voteType: input.voteType,
           },
@@ -292,29 +313,44 @@ export async function castVote(
       });
 
       if (existing) {
-        throw new ConflictError("You already cast this vote!");
+        throw new ConflictError("आप इस शब्द के लिए पहले ही वोट कर चुके हैं!");
       }
 
-      const vote = await prisma.$transaction(async (tx) => {
+      const delta = input.voteType === "DOWNVOTE" ? -1 : 1;
+      const risingDelta = input.voteType === "DOWNVOTE" ? -1.5 : 2.5;
+
+      const result = await prisma.$transaction(async (tx) => {
         const created = await tx.vote.create({
           data: {
-            termId: input.termId,
+            termId: resolvedTermId,
             regionSlug: input.regionSlug,
             visitorHash,
             ipHash,
             voteType: input.voteType,
           },
         });
-        await tx.term.update({
-          where: { id: input.termId },
-          data: { voteCount: { increment: input.voteType === "DOWNVOTE" ? -1 : 1 } },
+        const updatedTerm = await tx.term.update({
+          where: { id: resolvedTermId },
+          data: {
+            voteCount: { increment: delta },
+            risingScore: { increment: risingDelta },
+            rankDelta: delta,
+          },
+          select: { voteCount: true },
         });
-        return created;
+        return { vote: created, voteCount: updatedTerm.voteCount };
       });
 
-      return { id: vote.id, termId: vote.termId, voteType: vote.voteType };
+      return {
+        id: result.vote.id,
+        termId: result.vote.termId,
+        voteType: result.vote.voteType,
+        voteCount: result.voteCount,
+      };
     } catch (err) {
-      if (err instanceof ConflictError) throw err;
+      if (err instanceof ConflictError || err instanceof ValidationError) throw err;
+      console.error("[castVote DB Error]", err);
+      throw err;
     }
   }
 
@@ -322,5 +358,6 @@ export async function castVote(
     id: `vote_${Date.now()}`,
     termId: input.termId,
     voteType: input.voteType,
+    voteCount: 1,
   };
 }

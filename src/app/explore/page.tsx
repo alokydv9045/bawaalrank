@@ -39,7 +39,8 @@ export default function ExploreIndiaPage() {
         data: Array<CatalogTerm & { rank: number }>;
       }>;
     },
-    refetchInterval: 5000,
+    refetchInterval: 3000,
+    refetchOnWindowFocus: true,
   });
 
   return (

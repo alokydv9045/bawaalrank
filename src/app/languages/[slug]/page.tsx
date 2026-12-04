@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { BRAND } from "@/config/brand";
@@ -76,6 +77,7 @@ async function LanguageDetailContent({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await connection();
   const { slug } = await params;
   const language = BRAND.languages.find((l) => l.slug === slug);
   if (!language) notFound();

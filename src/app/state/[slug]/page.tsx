@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, MapPin, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { INDIA_STATES } from "@/config/india-states";
@@ -102,6 +103,7 @@ async function StateDetailContent({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await connection();
   const { slug } = await params;
   const state = INDIA_STATES.find((s) => s.slug === slug);
   if (!state) notFound();

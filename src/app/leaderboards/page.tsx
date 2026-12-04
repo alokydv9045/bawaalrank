@@ -35,11 +35,21 @@ export default function LeaderboardsPage() {
   const [languageFilter, setLanguageFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(60);
-  const [votedIds, setVotedIds] = useState<Record<string, number>>({});
+  const [votedIds, setVotedIds] = useState<Record<string, boolean>>({});
   const queryClient = useQueryClient();
 
+  const queryKey = [
+    "leaderboards",
+    track,
+    stateFilter,
+    cityFilter,
+    languageFilter,
+    query,
+    limit,
+  ] as const;
+
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["leaderboards", track, stateFilter, cityFilter, languageFilter, query, limit],
+    queryKey,
     queryFn: async () => {
       const params = new URLSearchParams({
         track,
@@ -57,7 +67,8 @@ export default function LeaderboardsPage() {
         meta: { total: number; reportingPeriod: string };
       }>;
     },
-    refetchInterval: 5000,
+    refetchInterval: 3000,
+    refetchOnWindowFocus: true,
   });
 
   const handleVote = async (item: LeaderboardRow) => {
@@ -66,7 +77,28 @@ export default function LeaderboardsPage() {
       return;
     }
 
-    setVotedIds((prev) => ({ ...prev, [item.id]: 1 }));
+    setVotedIds((prev) => ({ ...prev, [item.id]: true }));
+    queryClient.setQueryData<{
+      success: boolean;
+      data: LeaderboardRow[];
+      meta: { total: number; reportingPeriod: string };
+    }>(queryKey, (old) => {
+      if (!old?.data) return old;
+      const updated = old.data
+        .map((row) =>
+          row.id === item.id
+            ? { ...row, votes: row.votes + 1, risingScore: row.risingScore + 2.5 }
+            : row
+        )
+        .sort((a, b) => {
+          if (track === "most-voted") return b.votes - a.votes;
+          if (track === "most-submitted") return b.submissions - a.submissions || b.votes - a.votes;
+          return b.risingScore - a.risingScore || b.votes - a.votes;
+        })
+        .map((row, idx) => ({ ...row, rank: idx + 1 }));
+      return { ...old, data: updated };
+    });
+
     try {
       const res = await fetch("/api/v1/votes", {
         method: "POST",
@@ -80,13 +112,15 @@ export default function LeaderboardsPage() {
       const json = await res.json();
       if (!res.ok) {
         toast.info(json.message || "वोट पहले से दर्ज है");
-        return;
+      } else {
+        toast.success(`${item.canonicalText} (${item.transliteration}) को वोट मिला!`);
       }
-      toast.success(`${item.canonicalText} (${item.transliteration}) को वोट मिला!`);
       await queryClient.invalidateQueries({ queryKey: ["leaderboards"] });
+      await queryClient.invalidateQueries({ queryKey: ["home-top-terms"] });
       await queryClient.invalidateQueries({ queryKey: ["live-pulse"] });
     } catch {
       toast.error("वोट दर्ज नहीं हो सका");
+      await queryClient.invalidateQueries({ queryKey: ["leaderboards"] });
     }
   };
 
@@ -239,7 +273,7 @@ export default function LeaderboardsPage() {
                   className="inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white text-[#09090B] font-mono text-xs font-extrabold border-2 border-[#09090B] hover:bg-[#FFFBEB] cursor-pointer"
                 >
                   <ThumbsUp className="w-3.5 h-3.5" />
-                  {item.votes + (votedIds[item.id] ?? 0)} वोट
+                  {item.votes} वोट
                 </button>
               </motion.div>
             ))}
@@ -293,9 +327,7 @@ export default function LeaderboardsPage() {
         {!isLoading && !isError && data && data.data.length > 0 && (
           <AnimatePresence mode="popLayout">
             <div className="space-y-3">
-              {data.data.map((item, idx) => {
-                const displayVotes = item.votes + (votedIds[item.id] ?? 0);
-                return (
+              {data.data.map((item, idx) => (
                   <motion.div
                     layout
                     initial={{ opacity: 0, y: 8 }}
@@ -362,12 +394,11 @@ export default function LeaderboardsPage() {
                         }`}
                       >
                         <ThumbsUp className="w-4 h-4" />
-                        {displayVotes}
+                        {item.votes}
                       </motion.button>
                     </div>
                   </motion.div>
-                );
-              })}
+              ))}
             </div>
           </AnimatePresence>
         )}

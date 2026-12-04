@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, MapPin, Share2, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { INITIAL_TERMS, type CatalogTerm } from "@/features/terms/data/catalog";
@@ -83,6 +84,7 @@ async function TermDetailContent({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await connection();
   const { slug } = await params;
   const term = await findTermBySlug(slug);
   if (!term) notFound();
