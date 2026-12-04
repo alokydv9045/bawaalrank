@@ -86,7 +86,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-14">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10 pb-24 md:pb-10 space-y-10 sm:space-y-14">
         {/* Hero Section */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div
@@ -103,7 +103,7 @@ export default function HomePage() {
               <LivePulseBar page="/" />
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#09090B] leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#09090B] leading-[1.14]">
               आपके शहर या जगह की{" "}
               <span className="inline-block bg-[#F59E0B] px-2.5 py-0.5 rounded-lg border-2 border-[#09090B] shadow-[3px_3px_0px_#09090B]">
                 टॉप लेवल गाली

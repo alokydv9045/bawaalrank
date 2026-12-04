@@ -115,7 +115,7 @@ export default function LeaderboardsPage() {
           </div>
 
           {/* Track Switcher */}
-          <div className="inline-flex p-1 rounded-xl bg-[#FEF3C7] border-2 border-[#09090B] gap-1 self-start lg:self-auto">
+          <div className="flex flex-wrap sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-[#FEF3C7] border-2 border-[#09090B] gap-1 self-start lg:self-auto">
             {(
               [
                 { id: "most-voted", label: "वोट के हिसाब से" },
@@ -127,7 +127,7 @@ export default function LeaderboardsPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTrack(t.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+                className={`flex-1 sm:flex-none px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
                   track === t.id
                     ? "bg-[#09090B] text-[#FBBF24]"
                     : "text-[#09090B] hover:bg-[#F59E0B]/40"
@@ -305,14 +305,14 @@ export default function LeaderboardsPage() {
                     key={item.id}
                     className="bawaal-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    <div className="flex items-start sm:items-center gap-4">
-                      <div className="w-11 h-11 rounded-xl bg-[#F59E0B] border-2 border-[#09090B] flex items-center justify-center shrink-0">
-                        <span className="font-mono text-sm font-extrabold text-[#09090B]">
+                    <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#F59E0B] border-2 border-[#09090B] flex items-center justify-center shrink-0">
+                        <span className="font-mono text-xs sm:text-sm font-extrabold text-[#09090B]">
                           #{item.rank}
                         </span>
                       </div>
 
-                      <div className="space-y-1">
+                      <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <Link href={`/term/${item.slug}`} className="hover:underline">
                             <h3 className="font-display text-xl font-extrabold text-[#09090B]">

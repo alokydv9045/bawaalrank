@@ -35,7 +35,7 @@ export function LivePulseBar({ region = "all", page = "/" }: LivePulseBarProps) 
     <motion.div
       initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
-      className="inline-flex flex-wrap items-center gap-3 px-3.5 py-2 rounded-xl bg-[#09090B] text-[#FBBF24] border-2 border-[#09090B] shadow-[3px_3px_0px_#F59E0B] text-xs font-mono font-bold"
+      className="inline-flex flex-wrap items-center gap-2 sm:gap-3 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#09090B] text-[#FBBF24] border-2 border-[#09090B] shadow-[3px_3px_0px_#F59E0B] text-[11px] sm:text-xs font-mono font-bold max-w-full"
     >
       <span className="inline-flex items-center gap-1.5">
         <span className="relative flex h-2.5 w-2.5">

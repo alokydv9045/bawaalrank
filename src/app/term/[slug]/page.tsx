@@ -169,18 +169,18 @@ async function TermDetailContent({
             </div>
           )}
 
-          <div className="grid grid-cols-3 gap-3 pt-2">
-            <div className="p-3 rounded-xl bg-[#FFFBEB] border border-[#09090B]/30">
-              <p className="font-mono text-[11px] font-bold text-[#52525B] uppercase">वोट</p>
-              <p className="font-mono text-xl font-extrabold text-[#09090B]">{term.votes}</p>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-2">
+            <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFBEB] border border-[#09090B]/30">
+              <p className="font-mono text-[10px] sm:text-[11px] font-bold text-[#52525B] uppercase">वोट</p>
+              <p className="font-mono text-base sm:text-xl font-extrabold text-[#09090B]">{term.votes}</p>
             </div>
-            <div className="p-3 rounded-xl bg-[#FFFBEB] border border-[#09090B]/30">
-              <p className="font-mono text-[11px] font-bold text-[#52525B] uppercase">सबमिशन</p>
-              <p className="font-mono text-xl font-extrabold text-[#09090B]">{term.submissions}</p>
+            <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFBEB] border border-[#09090B]/30">
+              <p className="font-mono text-[10px] sm:text-[11px] font-bold text-[#52525B] uppercase">सबमिशन</p>
+              <p className="font-mono text-base sm:text-xl font-extrabold text-[#09090B]">{term.submissions}</p>
             </div>
-            <div className="p-3 rounded-xl bg-[#FFFBEB] border border-[#09090B]/30">
-              <p className="font-mono text-[11px] font-bold text-[#52525B] uppercase">स्कोर</p>
-              <p className="font-mono text-xl font-extrabold text-[#09090B]">{term.risingScore}</p>
+            <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFBEB] border border-[#09090B]/30">
+              <p className="font-mono text-[10px] sm:text-[11px] font-bold text-[#52525B] uppercase">स्कोर</p>
+              <p className="font-mono text-base sm:text-xl font-extrabold text-[#09090B]">{term.risingScore}</p>
             </div>
           </div>
 

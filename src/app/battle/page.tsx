@@ -117,25 +117,25 @@ export default function BawaalBattlePage() {
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => handlePick(side)}
-                  className={`text-left rounded-2xl p-6 sm:p-8 border-2 border-[#09090B] transition cursor-pointer flex flex-col justify-between gap-6 ${
+                  className={`text-left rounded-2xl p-5 sm:p-8 border-2 border-[#09090B] transition cursor-pointer flex flex-col justify-between gap-5 sm:gap-6 ${
                     isPicked
                       ? "bg-[#F59E0B] shadow-[6px_6px_0px_#09090B]"
                       : "bg-white shadow-[4px_4px_0px_#09090B] hover:bg-[#FEF3C7]"
                   }`}
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5 sm:space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#FEF3C7] border border-[#09090B] text-[#09090B]">
+                      <span className="font-mono text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded bg-[#FEF3C7] border border-[#09090B] text-[#09090B]">
                         {term.languageName} • {term.cityName}
                       </span>
                       {picked !== null && (
-                        <span className="font-mono text-lg font-extrabold text-[#09090B]">
+                        <span className="font-mono text-base sm:text-lg font-extrabold text-[#09090B]">
                           {pct}%
                         </span>
                       )}
                     </div>
 
-                    <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#09090B]">
+                    <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#09090B] break-words">
                       {term.canonicalText}
                     </h2>
                     <p className="text-base font-bold text-[#B45309]">({term.transliteration})</p>
