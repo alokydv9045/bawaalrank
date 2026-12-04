@@ -203,10 +203,10 @@ export async function submitTerm(
             languageId: fallbackLang.id,
             categoryId: fallbackCat.id,
             status: "APPROVED",
-            voteCount: 1,
+            voteCount: 0,
             submissionCount: 1,
-            risingScore: 68.0,
-            rankDelta: 1,
+            risingScore: 0,
+            rankDelta: 0,
           },
         });
 

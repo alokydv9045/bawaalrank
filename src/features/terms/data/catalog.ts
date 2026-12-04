@@ -32,7 +32,7 @@ export const CATEGORIES = [
   { name: "18+ कड़क देसी", slug: "adult-spicy" },
 ] as const;
 
-export const INITIAL_TERMS: CatalogTerm[] = [
+export const RAW_INITIAL_TERMS: CatalogTerm[] = [
   {
     id: "term_bhaukaal",
     canonicalText: "भौकाल",
@@ -278,6 +278,14 @@ export const INITIAL_TERMS: CatalogTerm[] = [
   ...NORTH_WEST_500_PART,
   ...SOUTH_EAST_500_PART,
 ];
+
+export const INITIAL_TERMS: CatalogTerm[] = RAW_INITIAL_TERMS.map((term) => ({
+  ...term,
+  votes: 0,
+  submissions: 0,
+  risingScore: 0,
+  rankDelta: 0,
+}));
 
 export const FUN_POLICY_HINDI = {
   badge: "केवल मनोरंजन के लिए • Just for Fun",

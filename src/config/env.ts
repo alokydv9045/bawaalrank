@@ -8,7 +8,7 @@ const envSchema = z.object({
     .string()
     .min(16)
     .default("dev-only-bawaalrank-visitor-secret-change-in-prod"),
-  ADMIN_ACCESS_SECRET: z.string().min(12).optional(),
+  ADMIN_ACCESS_SECRET: z.string().min(4).optional(),
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
 });
 
