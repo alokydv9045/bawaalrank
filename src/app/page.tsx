@@ -33,10 +33,10 @@ export default function HomePage() {
   const [votedIds, setVotedIds] = useState<Record<string, boolean>>({});
   const queryClient = useQueryClient();
 
-  const { data: liveTop } = useQuery({
+  const { data: liveTop, isLoading } = useQuery({
     queryKey: ["home-top-terms"],
     queryFn: async () => {
-      const res = await fetch("/api/v1/leaderboards?track=most-voted&limit=6");
+      const res = await fetch("/api/v1/leaderboards?track=most-voted&limit=10");
       if (!res.ok) throw new Error("Failed");
       return res.json() as Promise<{ success: boolean; data: CatalogTerm[] }>;
     },
@@ -174,16 +174,23 @@ export default function HomePage() {
               <div className="flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-[#B45309]" />
                 <h2 className="font-display text-lg font-extrabold text-[#09090B]">
-                  आज के टॉप बवाल शब्द
+                  लाइव लीडरबोर्ड (वोट के हिसाब से)
                 </h2>
               </div>
               <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#FEF3C7] border border-[#09090B] text-[#09090B]">
-                LIVE
+                TOP 10 LIVE
               </span>
             </div>
 
-            <div className="space-y-2.5">
-              {topTerms.map((item, idx) => (
+            {isLoading ? (
+              <div className="space-y-2.5">
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div key={n} className="h-14 rounded-xl bg-[#FEF3C7] animate-pulse" />
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+                {topTerms.map((item, idx) => (
                 <div
                   key={item.id}
                   className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FFFBEB] border border-[#09090B]/20 hover:border-[#09090B] transition"
@@ -224,7 +231,8 @@ export default function HomePage() {
                   </motion.button>
                 </div>
               ))}
-            </div>
+              </div>
+            )}
 
             <Link
               href="/leaderboards"
