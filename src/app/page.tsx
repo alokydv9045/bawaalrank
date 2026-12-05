@@ -21,6 +21,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CommandSearch } from "@/components/shared/CommandSearch";
 import { LivePulseBar } from "@/components/shared/LivePulseBar";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { BRAND } from "@/config/brand";
 import { FUN_POLICY_HINDI, INITIAL_TERMS, type CatalogTerm } from "@/features/terms/data/catalog";
 
@@ -214,21 +215,24 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <motion.button
-                    whileTap={{ scale: 0.92 }}
-                    type="button"
-                    onClick={() =>
-                      handleQuickVote(item.id, item.canonicalText, item.citySlug)
-                    }
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold border border-[#09090B] transition cursor-pointer shrink-0 ${
-                      votedIds[item.id]
-                        ? "bg-[#09090B] text-[#FBBF24]"
-                        : "bg-white text-[#09090B] hover:bg-[#F59E0B]"
-                    }`}
-                  >
-                    <ThumbsUp className="w-3.5 h-3.5" />
-                    {item.votes}
-                  </motion.button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <SpeakButton text={item.canonicalText} fallbackText={item.transliteration} />
+                    <motion.button
+                      whileTap={{ scale: 0.92 }}
+                      type="button"
+                      onClick={() =>
+                        handleQuickVote(item.id, item.canonicalText, item.citySlug)
+                      }
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold border border-[#09090B] transition cursor-pointer shrink-0 ${
+                        votedIds[item.id]
+                          ? "bg-[#09090B] text-[#FBBF24]"
+                          : "bg-white text-[#09090B] hover:bg-[#F59E0B]"
+                      }`}
+                    >
+                      <ThumbsUp className="w-3.5 h-3.5" />
+                      {item.votes}
+                    </motion.button>
+                  </div>
                 </div>
               ))}
               </div>

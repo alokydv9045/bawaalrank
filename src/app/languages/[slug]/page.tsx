@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { BRAND } from "@/config/brand";
 import { INITIAL_TERMS, type CatalogTerm } from "@/features/terms/data/catalog";
 import { prisma } from "@/lib/prisma";
@@ -123,10 +124,13 @@ async function LanguageDetailContent({
                     ({t.transliteration})
                   </span>
                 </h2>
-                <span className="inline-flex items-center gap-1 font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#FEF3C7] border border-[#09090B] shrink-0">
-                  <ThumbsUp className="w-3 h-3" />
-                  {t.votes}
-                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <SpeakButton text={t.canonicalText} fallbackText={t.transliteration} />
+                  <span className="inline-flex items-center gap-1 font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#FEF3C7] border border-[#09090B]">
+                    <ThumbsUp className="w-3 h-3" />
+                    {t.votes}
+                  </span>
+                </div>
               </div>
               <p className="text-sm text-[#27272A]">{t.meaning}</p>
               <p className="font-mono text-xs text-[#52525B]">{t.cityName}</p>

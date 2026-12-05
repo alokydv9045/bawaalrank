@@ -17,6 +17,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { PageShell } from "@/components/layout/PageShell";
 import { LivePulseBar } from "@/components/shared/LivePulseBar";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { BRAND } from "@/config/brand";
 import { FUN_POLICY_HINDI, type CatalogTerm } from "@/features/terms/data/catalog";
 
@@ -256,11 +257,14 @@ export default function LeaderboardsPage() {
                 </div>
 
                 <div>
-                  <Link href={`/term/${item.slug}`} className="hover:underline">
-                    <h2 className="font-display text-2xl font-extrabold text-[#09090B]">
-                      {item.canonicalText}
-                    </h2>
-                  </Link>
+                  <div className="flex items-center justify-between gap-2">
+                    <Link href={`/term/${item.slug}`} className="hover:underline min-w-0">
+                      <h2 className="font-display text-2xl font-extrabold text-[#09090B] truncate">
+                        {item.canonicalText}
+                      </h2>
+                    </Link>
+                    <SpeakButton text={item.canonicalText} fallbackText={item.transliteration} />
+                  </div>
                   <p className="text-xs font-bold text-[#27272A]">
                     {item.transliteration} • {item.languageName}
                   </p>
@@ -365,7 +369,8 @@ export default function LeaderboardsPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3 self-end sm:self-center shrink-0">
+                      <SpeakButton text={item.canonicalText} fallbackText={item.transliteration} />
                       {item.rankDelta !== 0 && (
                         <span
                           className={`inline-flex items-center gap-0.5 font-mono text-xs font-bold px-2 py-1 rounded-lg border border-[#09090B] ${

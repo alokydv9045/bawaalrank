@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { INDIA_STATES } from "@/config/india-states";
 import { INITIAL_TERMS, type CatalogTerm } from "@/features/terms/data/catalog";
 import { prisma } from "@/lib/prisma";
@@ -181,10 +182,13 @@ async function StateDetailContent({
                   {term.cityName} • {term.languageName}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FEF3C7] border border-[#09090B] shrink-0">
-                <ThumbsUp className="w-3 h-3" />
-                {term.votes}
-              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <SpeakButton text={term.canonicalText} fallbackText={term.transliteration} />
+                <span className="inline-flex items-center gap-1 font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FEF3C7] border border-[#09090B]">
+                  <ThumbsUp className="w-3 h-3" />
+                  {term.votes}
+                </span>
+              </div>
             </Link>
           ))}
         </div>

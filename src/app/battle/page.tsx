@@ -7,6 +7,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { PageShell } from "@/components/layout/PageShell";
 import { LivePulseBar } from "@/components/shared/LivePulseBar";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { FUN_POLICY_HINDI, INITIAL_TERMS, type CatalogTerm } from "@/features/terms/data/catalog";
 
 const FALLBACK_POOL = [...INITIAL_TERMS].sort((a, b) => b.votes - a.votes);
@@ -111,12 +112,19 @@ export default function BawaalBattlePage() {
             ].map(({ term, side, pct, count }) => {
               const isPicked = picked === side;
               return (
-                <motion.button
+                <motion.div
                   key={term.id}
-                  type="button"
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => handlePick(side)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handlePick(side);
+                    }
+                  }}
                   className={`text-left rounded-2xl p-5 sm:p-8 border-2 border-[#09090B] transition cursor-pointer flex flex-col justify-between gap-5 sm:gap-6 ${
                     isPicked
                       ? "bg-[#F59E0B] shadow-[6px_6px_0px_#09090B]"
@@ -128,11 +136,14 @@ export default function BawaalBattlePage() {
                       <span className="font-mono text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded bg-[#FEF3C7] border border-[#09090B] text-[#09090B]">
                         {term.languageName} • {term.cityName}
                       </span>
-                      {picked !== null && (
-                        <span className="font-mono text-base sm:text-lg font-extrabold text-[#09090B]">
-                          {pct}%
-                        </span>
-                      )}
+                      <div className="flex items-center gap-2">
+                        <SpeakButton text={term.canonicalText} fallbackText={term.transliteration} />
+                        {picked !== null && (
+                          <span className="font-mono text-base sm:text-lg font-extrabold text-[#09090B]">
+                            {pct}%
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#09090B] break-words">
@@ -166,7 +177,7 @@ export default function BawaalBattlePage() {
                       )}
                     </div>
                   </div>
-                </motion.button>
+                </motion.div>
               );
             })}
           </motion.div>

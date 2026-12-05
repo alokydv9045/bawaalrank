@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageShell } from "@/components/layout/PageShell";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { INITIAL_TERMS, type CatalogTerm } from "@/features/terms/data/catalog";
 import { prisma } from "@/lib/prisma";
 
@@ -147,11 +148,19 @@ async function TermDetailContent({
             </span>
           </div>
 
-          <div>
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#09090B]">
-              {term.canonicalText}
-            </h1>
-            <p className="text-xl font-bold text-[#B45309] mt-1">({term.transliteration})</p>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#09090B]">
+                {term.canonicalText}
+              </h1>
+              <p className="text-xl font-bold text-[#B45309] mt-1">({term.transliteration})</p>
+            </div>
+            <SpeakButton
+              text={term.canonicalText}
+              fallbackText={term.transliteration}
+              size="md"
+              label="सुनें (Listen)"
+            />
           </div>
 
           <div className="space-y-2">

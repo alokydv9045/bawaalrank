@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeftRight, MapPin } from "lucide-react";
 import { useState } from "react";
 import { PageShell } from "@/components/layout/PageShell";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { BRAND } from "@/config/brand";
 import { INITIAL_TERMS, type CatalogTerm } from "@/features/terms/data/catalog";
 
@@ -145,9 +146,12 @@ export default function CompareCitiesPage() {
                         </p>
                         <p className="text-xs text-[#52525B]">{t.languageName}</p>
                       </div>
-                      <span className="font-mono text-xs font-bold text-[#09090B]">
-                        {t.votes} वोट
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <SpeakButton text={t.canonicalText} fallbackText={t.transliteration} />
+                        <span className="font-mono text-xs font-bold text-[#09090B]">
+                          {t.votes} वोट
+                        </span>
+                      </div>
                     </div>
                   ))
                 )}

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { LivePulseBar } from "@/components/shared/LivePulseBar";
+import { SpeakButton } from "@/components/shared/SpeakButton";
 import { BRAND } from "@/config/brand";
 import { INDIA_STATES, INDIA_ZONES, type IndiaZone } from "@/config/india-states";
 import type { CatalogTerm } from "@/features/terms/data/catalog";
@@ -218,10 +219,13 @@ export default function ExploreIndiaPage() {
                           ({term.transliteration})
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#09090B]">
-                        <ThumbsUp className="w-3 h-3" />
-                        {term.votes}
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <SpeakButton text={term.canonicalText} fallbackText={term.transliteration} />
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#09090B]">
+                          <ThumbsUp className="w-3 h-3" />
+                          {term.votes}
+                        </span>
+                      </div>
                     </div>
                     <p className="text-xs text-[#27272A] line-clamp-2">{term.meaning}</p>
                   </Link>
